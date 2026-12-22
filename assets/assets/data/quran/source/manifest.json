@@ -1,0 +1,14 @@
+{
+  "uthmani-1.1.txt": {
+    "url": "https://tanzil.net/pub/download/index.php?marks=true&sajdah=true&rub=true&tatweel=true&quranType=uthmani&outType=txt-2&agree=true",
+    "sha256": "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326",
+    "bytes": 1396684,
+    "retrieved": "2026-12-20"
+  },
+  "quran-data-1.0.xml": {
+    "url": "https://tanzil.net/res/text/metadata/quran-data.xml",
+    "sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+    "bytes": 77234,
+    "retrieved": "2026-12-20"
+  }
+}
