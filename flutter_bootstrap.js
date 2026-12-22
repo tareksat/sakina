@@ -41,20 +41,12 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"95122026668d749d712dbdb069255e7385e5029f","wasmHashes":{"wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
 
 
-_flutter.loader.load({config: {canvasKitBaseUrl: 'canvaskit/'}});
-
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sakina_sw.js').catch((error) => {
+    navigator.serviceWorker.register('sakina_sw.js', {updateViaCache: 'none'}).catch((error) => {
       console.warn('Offline cache registration failed:', error);
     });
   });
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!refreshing && sessionStorage.getItem('sakina-controlled') === 'yes') {
-      refreshing = true;
-      window.location.reload();
-    }
-    sessionStorage.setItem('sakina-controlled', 'yes');
-  });
 }
+
+_flutter.loader.load({config: {canvasKitBaseUrl: 'canvaskit/'}});
